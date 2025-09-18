@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Interaktif Adobe Premiere Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Poppins', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .tool-card { background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%); }
+        .quiz-progress { transition: width 0.5s ease; }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .pulse-animation { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-bg text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-4xl font-bold mb-2">🎬 Adobe Premiere Pro Tools</h1>
+            <p class="text-xl opacity-90">Media Interaktif Pengetahuan Tools Video Editing</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-6 py-8">
+        <!-- User Registration Form -->
+        <div id="registrationForm" class="max-w-md mx-auto bg-white rounded-2xl shadow-xl p-8 mb-8 card-hover">
+            <div class="text-center mb-6">
+                <div class="w-20 h-20 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full mx-auto mb-4 flex items-center justify-center">
+                    <span class="text-3xl">👤</span>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-800">Identitas Peserta</h2>
+                <p class="text-gray-600 mt-2">Masukkan data diri sebelum memulai pembelajaran</p>
+            </div>
+            
+            <form id="userForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Nama Lengkap</label>
+                    <input type="text" id="fullName" required 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
+                           placeholder="Masukkan nama lengkap Anda">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Kelas</label>
+                    <select id="className" required 
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all">
+                        <option value="">Pilih Kelas</option>
+                        <option value="XII DKV 1">XII DKV 1</option>
+                        <option value="XII DKV 2">XII DKV 2</option>
+                        <option value="XII DKV 3">XII DKV 3</option>
+                        <option value="XII DKV 4">XII DKV 4</option>
+                        <option value="XII DKV 5">XII DKV 5</option>
+                        <option value="XII DKV 6">XII DKV 6</option>
+                        <option value="XII DKV 7">XII DKV 7</option>
+                        <option value="XII DKV 8">XII DKV 8</option>
+                        <option value="XII DKV 9">XII DKV 9</option>
+                        <option value="XII DKV 10">XII DKV 10</option>
+                        <option value="XII DKV 11">XII DKV 11</option>
+                        <option value="XII DKV 12">XII DKV 12</option>
+                        <option value="XII DKV 13">XII DKV 13</option>
+                        <option value="XII DKV 14">XII DKV 14</option>
+                        <option value="XII DKV 15">XII DKV 15</option>
+                        <option value="XII DKV 16">XII DKV 16</option>
+                        <option value="XII DKV 17">XII DKV 17</option>
+                    </select>
+                </div>
+                
+                <button type="submit" 
+                        class="w-full bg-gradient-to-r from-purple-600 to-blue-600 text-white py-3 rounded-lg font-semibold hover:from-purple-700 hover:to-blue-700 transform hover:scale-105 transition-all duration-200">
+                    Mulai Pembelajaran 🚀
+                </button>
+            </form>
+        </div>
+
+        <!-- Learning Content -->
+        <div id="learningContent" class="hidden">
+            <!-- Navigation -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 mb-8">
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button onclick="showSection('materi')" id="materiBtn" 
+                            class="px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-700 transition-all">
+                        📚 Materi Tools
+                    </button>
+                    <button onclick="showSection('kuis')" id="kuisBtn" 
+                            class="px-6 py-3 bg-gray-200 text-gray-700 rounded-lg font-semibold hover:bg-gray-300 transition-all">
+                        🧠 Kuis Interaktif
+                    </button>
+                </div>
+            </div>
+
+            <!-- Materi Section -->
+            <div id="materiSection" class="fade-in">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">🛠️ Tools Adobe Premiere Pro</h2>
+                    <p class="text-lg text-gray-600">Pelajari berbagai tools penting dalam Adobe Premiere Pro untuk editing video profesional</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Selection Tool -->
+                    <div class="tool-card rounded-2xl p-6 shadow-lg card-hover">
+                        <div class="text-center mb-4">
+                            <div class="w-16 h-16 bg-blue-100 rounded-full mx-auto mb-3 flex items-center justify-center">
+                                <span class="text-2xl">🎯</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">Selection Tool (V)</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            Tool dasar untuk memilih, memindahkan, dan memanipulasi clip di timeline. Digunakan untuk navigasi umum dan pengaturan posisi clip. Shortcut keyboard: V. Tool ini adalah yang paling sering digunakan dalam proses editing karena memungkinkan editor untuk melakukan seleksi dan perpindahan clip dengan mudah.
+                        </p>
+                    </div>
+
+                    <!-- Razor Tool -->
+                    <div class="tool-card rounded-2xl p-6 shadow-lg card-hover">
+                        <div class="text-center mb-4">
+                            <div class="w-16 h-16 bg-red-100 rounded-full mx-auto mb-3 flex items-center justify-center">
+                                <span class="text-2xl">✂️</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">Razor Tool (C)</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            Tool untuk memotong atau memisahkan clip menjadi bagian-bagian terpisah. Sangat berguna untuk menghapus bagian yang tidak diinginkan atau membuat potongan presisi. Shortcut keyboard: C. Tool ini memungkinkan editor untuk melakukan pemotongan yang akurat pada titik-titik tertentu dalam timeline untuk keperluan editing yang lebih detail.
+                        </p>
+                    </div>
+
+                    <!-- Slip Tool -->
+                    <div class="tool-card rounded-2xl p-6 shadow-lg card-hover">
+                        <div class="text-center mb-4">
+                            <div class="w-16 h-16 bg-green-100 rounded-full mx-auto mb-3 flex items-center justify-center">
+                                <span class="text-2xl">🔄</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">Slip Tool (Y)</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            Tool untuk menggeser konten di dalam clip tanpa mengubah durasi atau posisi clip di timeline. Berguna untuk menyesuaikan bagian mana dari footage yang ditampilkan. Shortcut keyboard: Y. Tool ini sangat efektif ketika ingin mengubah timing internal dari sebuah clip tanpa mempengaruhi sinkronisasi dengan clip lainnya.
+                        </p>
+                    </div>
+
+                    <!-- Slide Tool -->
+                    <div class="tool-card rounded-2xl p-6 shadow-lg card-hover">
+                        <div class="text-center mb-4">
+                            <div class="w-16 h-16 bg-yellow-100 rounded-full mx-auto mb-3 flex items-center justify-center">
+                                <span class="text-2xl">↔️</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">Slide Tool (U)</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            Tool untuk memindahkan clip sambil secara otomatis menyesuaikan clip di sekitarnya. Mempertahankan durasi total sequence sambil menggeser posisi clip. Shortcut keyboard: U. Tool ini memungkinkan editor untuk melakukan repositioning clip dengan tetap menjaga kontinuitas dan flow dari keseluruhan sequence tanpa gap atau overlap.
+                        </p>
+                    </div>
+
+                    <!-- Pen Tool -->
+                    <div class="tool-card rounded-2xl p-6 shadow-lg card-hover">
+                        <div class="text-center mb-4">
+                            <div class="w-16 h-16 bg-purple-100 rounded-full mx-auto mb-3 flex items-center justify-center">
+                                <span class="text-2xl">✏️</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">Pen Tool (P)</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            Tool untuk membuat dan mengedit keyframe pada berbagai parameter seperti opacity, volume, dan effect. Memungkinkan kontrol presisi terhadap animasi dan transisi. Shortcut keyboard: P. Tool ini essential untuk creating smooth transitions dan detailed animations dengan memberikan kontrol penuh terhadap parameter-parameter yang dapat dianimasikan dalam timeline.
+                        </p>
+                    </div>
+
+                    <!-- Hand Tool -->
+                    <div class="tool-card rounded-2xl p-6 shadow-lg card-hover">
+                        <div class="text-center mb-4">
+                            <div class="w-16 h-16 bg-indigo-100 rounded-full mx-auto mb-3 flex items-center justify-center">
+                                <span class="text-2xl">✋</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">Hand Tool (H)</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            Tool untuk navigasi dan panning di timeline atau program monitor. Memungkinkan pergerakan view tanpa mengubah atau memilih clip. Shortcut keyboard: H. Tool ini sangat berguna ketika bekerja dengan timeline yang panjang atau ketika perlu melakukan navigasi cepat tanpa risiko melakukan perubahan yang tidak diinginkan pada clip-clip yang ada.
+                        </p>
+                    </div>
+
+                    <!-- Rate Stretch Tool -->
+                    <div class="tool-card rounded-2xl p-6 shadow-lg card-hover">
+                        <div class="text-center mb-4">
+                            <div class="w-16 h-16 bg-orange-100 rounded-full mx-auto mb-3 flex items-center justify-center">
+                                <span class="text-2xl">⚡</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">Rate Stretch Tool (R)</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            Tool untuk mengubah kecepatan playback clip dengan cara drag ujung clip. Memungkinkan pembuatan slow motion atau fast motion secara visual dan intuitif. Shortcut keyboard: R. Tool ini sangat berguna untuk efek dramatis dan penyesuaian timing tanpa menggunakan panel speed/duration.
+                        </p>
+                    </div>
+
+                    <!-- Rolling Edit Tool -->
+                    <div class="tool-card rounded-2xl p-6 shadow-lg card-hover">
+                        <div class="text-center mb-4">
+                            <div class="w-16 h-16 bg-teal-100 rounded-full mx-auto mb-3 flex items-center justify-center">
+                                <span class="text-2xl">🔄</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">Rolling Edit Tool (N)</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            Tool untuk mengedit titik potong antara dua clip tanpa mengubah durasi total sequence. Menyesuaikan kedua clip secara bersamaan di sekitar edit point. Shortcut keyboard: N. Tool ini ideal untuk fine-tuning timing cut tanpa mempengaruhi sinkronisasi keseluruhan timeline.
+                        </p>
+                    </div>
+
+                    <!-- Ripple Edit Tool -->
+                    <div class="tool-card rounded-2xl p-6 shadow-lg card-hover">
+                        <div class="text-center mb-4">
+                            <div class="w-16 h-16 bg-pink-100 rounded-full mx-auto mb-3 flex items-center justify-center">
+                                <span class="text-2xl">〰️</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">Ripple Edit Tool (B)</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            Tool untuk mengedit ujung clip yang secara otomatis menggeser semua clip berikutnya untuk menghilangkan gap atau overlap. Mengubah durasi total sequence. Shortcut keyboard: B. Tool ini sangat efisien untuk trimming clip sambil menjaga kontinuitas timeline tanpa gap.
+                        </p>
+                    </div>
+
+                    <!-- Track Select Tool -->
+                    <div class="tool-card rounded-2xl p-6 shadow-lg card-hover">
+                        <div class="text-center mb-4">
+                            <div class="w-16 h-16 bg-cyan-100 rounded-full mx-auto mb-3 flex items-center justify-center">
+                                <span class="text-2xl">📋</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">Track Select Tool (A)</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            Tool untuk memilih semua clip dalam satu track sekaligus dari titik tertentu ke depan. Sangat berguna untuk operasi batch seperti moving, deleting, atau copying multiple clips. Shortcut keyboard: A. Tool ini mengoptimalkan workflow editing multi-track yang kompleks.
+                        </p>
+                    </div>
+
+                    <!-- Zoom Tool -->
+                    <div class="tool-card rounded-2xl p-6 shadow-lg card-hover">
+                        <div class="text-center mb-4">
+                            <div class="w-16 h-16 bg-lime-100 rounded-full mx-auto mb-3 flex items-center justify-center">
+                                <span class="text-2xl">🔍</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">Zoom Tool (Z)</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            Tool untuk memperbesar atau memperkecil tampilan timeline dan program monitor. Memungkinkan navigasi detail untuk editing presisi atau overview untuk melihat keseluruhan project. Shortcut keyboard: Z. Tool ini essential untuk workflow editing yang membutuhkan berbagai level detail view.
+                        </p>
+                    </div>
+
+                    <!-- Type Tool -->
+                    <div class="tool-card rounded-2xl p-6 shadow-lg card-hover">
+                        <div class="text-center mb-4">
+                            <div class="w-16 h-16 bg-rose-100 rounded-full mx-auto mb-3 flex items-center justify-center">
+                                <span class="text-2xl">📝</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">Type Tool (T)</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            Tool untuk membuat dan mengedit teks langsung di program monitor. Terintegrasi dengan Essential Graphics panel untuk pembuatan title, lower thirds, dan graphics. Shortcut keyboard: T. Tool ini memungkinkan pembuatan typography yang professional dengan kontrol penuh atas formatting dan animasi teks.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="text-center mt-8">
+                    <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-6 rounded-lg">
+                        <div class="flex items-center">
+                            <div class="text-yellow-400 text-2xl mr-3">⚠️</div>
+                            <div>
+                                <p class="text-yellow-800 font-semibold">Perhatian!</p>
+                                <p class="text-yellow-700 text-sm">Kuis terdiri dari 20 soal dan hanya bisa dikerjakan SATU KALI saja. Pastikan Anda sudah memahami materi dengan baik sebelum memulai.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="showSection('kuis')" 
+                            class="px-8 py-4 bg-gradient-to-r from-green-500 to-blue-500 text-white rounded-xl font-bold text-lg hover:from-green-600 hover:to-blue-600 transform hover:scale-105 transition-all duration-200 pulse-animation">
+                        Siap Mengerjakan Kuis? 🎯
+                    </button>
+                </div>
+            </div>
+
+            <!-- Kuis Section -->
+            <div id="kuisSection" class="hidden">
+                <div class="max-w-4xl mx-auto">
+                    <!-- Quiz Confirmation -->
+                    <div id="quizConfirmation" class="bg-white rounded-2xl shadow-lg p-8 text-center">
+                        <div class="mb-6">
+                            <div class="w-20 h-20 bg-gradient-to-r from-red-500 to-orange-500 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                <span class="text-3xl">⚠️</span>
+                            </div>
+                            <h2 class="text-2xl font-bold text-gray-800 mb-4">Konfirmasi Memulai Kuis</h2>
+                            <div class="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
+                                <p class="text-red-800 font-semibold mb-2">PENTING - BACA DENGAN TELITI!</p>
+                                <ul class="text-red-700 text-sm text-left space-y-1">
+                                    <li>• Kuis terdiri dari 20 soal pilihan ganda</li>
+                                    <li>• Kuis hanya bisa dikerjakan SATU KALI saja</li>
+                                    <li>• Setelah dimulai, Anda tidak bisa mengulang kuis</li>
+                                    <li>• Anda akan mendapat sertifikat apresiasi</li>
+                                    <li>• Jawab semua soal dengan teliti</li>
+                                </ul>
+                            </div>
+                            <p class="text-gray-600 mb-6">Apakah Anda yakin sudah siap untuk memulai kuis?</p>
+                        </div>
+                        
+                        <div class="flex justify-center gap-4">
+                            <button onclick="showSection('materi')" 
+                                    class="px-6 py-3 bg-gray-300 text-gray-700 rounded-lg font-semibold hover:bg-gray-400 transition-all">
+                                Belajar Lagi 📚
+                            </button>
+                            <button onclick="confirmStartQuiz()" 
+                                    class="px-6 py-3 bg-gradient-to-r from-red-600 to-orange-600 text-white rounded-lg font-semibold hover:from-red-700 hover:to-orange-700 transition-all">
+                                Ya, Mulai Kuis! 🚀
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Header -->
+                    <div id="quizHeader" class="bg-white rounded-2xl shadow-lg p-6 mb-6 hidden">
+                        <div class="flex justify-between items-center mb-4">
+                            <h2 class="text-2xl font-bold text-gray-800">🧠 Kuis Adobe Premiere Pro</h2>
+                            <div class="text-sm text-gray-600">
+                                Soal <span id="currentQuestion">1</span> dari <span id="totalQuestions">20</span>
+                            </div>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div id="progressBar" class="bg-gradient-to-r from-purple-500 to-blue-500 h-3 rounded-full quiz-progress" style="width: 5%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Content -->
+                    <div id="quizContent" class="bg-white rounded-2xl shadow-lg p-8 hidden">
+                        <div id="questionContainer">
+                            <!-- Questions will be loaded here -->
+                        </div>
+                        
+                        <div class="flex justify-between mt-8">
+                            <button id="prevBtn" onclick="previousQuestion()" 
+                                    class="px-6 py-3 bg-gray-300 text-gray-700 rounded-lg font-semibold hover:bg-gray-400 transition-all disabled:opacity-50" 
+                                    disabled>
+                                ← Sebelumnya
+                            </button>
+                            <button id="nextBtn" onclick="nextQuestion()" 
+                                    class="px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-700 transition-all">
+                                Selanjutnya →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Completed Message -->
+                    <div id="quizCompletedMessage" class="bg-white rounded-2xl shadow-lg p-8 text-center hidden">
+                        <div class="w-20 h-20 bg-gradient-to-r from-gray-500 to-gray-600 rounded-full mx-auto mb-4 flex items-center justify-center">
+                            <span class="text-3xl">✅</span>
+                        </div>
+                        <h2 class="text-2xl font-bold text-gray-800 mb-4">Kuis Sudah Selesai</h2>
+                        <p class="text-gray-600 mb-6">Anda sudah menyelesaikan kuis ini sebelumnya. Kuis hanya bisa dikerjakan satu kali.</p>
+                        <button onclick="showSection('materi')" 
+                                class="px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-700 transition-all">
+                            Kembali ke Materi 📚
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div id="resultsSection" class="hidden">
+                <div class="max-w-2xl mx-auto bg-white rounded-2xl shadow-xl p-8 text-center">
+                    <div class="mb-6">
+                        <div class="w-24 h-24 bg-gradient-to-r from-green-400 to-blue-500 rounded-full mx-auto mb-4 flex items-center justify-center">
+                            <span class="text-4xl">🎉</span>
+                        </div>
+                        <h2 class="text-3xl font-bold text-gray-800 mb-2">Kuis Selesai!</h2>
+                        <p class="text-gray-600">Berikut adalah hasil kuis Anda:</p>
+                    </div>
+                    
+                    <div id="finalResults" class="bg-gray-50 rounded-xl p-6 mb-6">
+                        <!-- Results will be displayed here -->
+                    </div>
+                    
+                    <button onclick="showSection('materi')" 
+                            class="px-8 py-3 bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-lg font-semibold hover:from-purple-700 hover:to-blue-700 transition-all">
+                        Kembali ke Materi 📚
+                    </button>
+                    <button onclick="downloadCertificate()" 
+                            class="px-8 py-3 bg-gradient-to-r from-green-500 to-blue-500 text-white rounded-lg font-semibold hover:from-green-600 hover:to-blue-600 transition-all mt-4">
+                        📄 Download Sertifikat PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentUser = {};
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let quizStarted = false;
+        let quizCompleted = false;
+
+        // Quiz questions - 20 soal pilihan ganda dengan format A-E
+        const questions = [
+            {
+                question: "Apa fungsi utama dari Selection Tool (V) dalam Adobe Premiere Pro?",
+                options: [
+                    "Memotong clip menjadi bagian-bagian kecil",
+                    "Memilih, memindahkan, dan memanipulasi clip di timeline",
+                    "Membuat keyframe untuk animasi",
+                    "Menggeser konten di dalam clip",
+                    "Mengatur volume audio clip"
+                ],
+                correct: 1,
+                explanation: "Selection Tool (V) adalah tool dasar yang digunakan untuk memilih, memindahkan, dan memanipulasi clip di timeline. Tool ini paling sering digunakan dalam proses editing."
+            },
+            {
+                question: "Shortcut keyboard untuk Razor Tool adalah?",
+                options: ["V", "C", "Y", "P", "H"],
+                correct: 1,
+                explanation: "Razor Tool menggunakan shortcut keyboard C dan berfungsi untuk memotong atau memisahkan clip menjadi bagian-bagian terpisah."
+            },
+            {
+                question: "Tool manakah yang digunakan untuk menggeser konten di dalam clip tanpa mengubah durasi clip?",
+                options: ["Slide Tool", "Slip Tool", "Selection Tool", "Hand Tool", "Pen Tool"],
+                correct: 1,
+                explanation: "Slip Tool (Y) digunakan untuk menggeser konten di dalam clip tanpa mengubah durasi atau posisi clip di timeline."
+            },
+            {
+                question: "Apa perbedaan utama antara Slip Tool dan Slide Tool?",
+                options: [
+                    "Slip Tool mengubah durasi clip, Slide Tool tidak",
+                    "Slip Tool menggeser konten dalam clip, Slide Tool memindahkan posisi clip",
+                    "Slip Tool untuk audio, Slide Tool untuk video",
+                    "Tidak ada perbedaan, keduanya sama",
+                    "Slip Tool lebih cepat dari Slide Tool"
+                ],
+                correct: 1,
+                explanation: "Slip Tool menggeser konten di dalam clip tanpa mengubah posisinya, sedangkan Slide Tool memindahkan posisi clip sambil menyesuaikan clip di sekitarnya."
+            },
+            {
+                question: "Pen Tool (P) dalam Adobe Premiere Pro digunakan untuk?",
+                options: [
+                    "Menggambar bentuk di video",
+                    "Menulis teks pada video",
+                    "Membuat dan mengedit keyframe",
+                    "Memotong clip dengan presisi",
+                    "Mengatur brightness video"
+                ],
+                correct: 2,
+                explanation: "Pen Tool (P) digunakan untuk membuat dan mengedit keyframe pada berbagai parameter seperti opacity, volume, dan effect untuk kontrol animasi yang presisi."
+            },
+            {
+                question: "Kapan sebaiknya menggunakan Hand Tool (H)?",
+                options: [
+                    "Ketika ingin memotong clip",
+                    "Ketika ingin navigasi timeline tanpa mengubah clip",
+                    "Ketika ingin membuat keyframe",
+                    "Ketika ingin menggeser konten clip",
+                    "Ketika ingin menambah track baru"
+                ],
+                correct: 1,
+                explanation: "Hand Tool (H) digunakan untuk navigasi dan panning di timeline atau program monitor tanpa risiko mengubah atau memilih clip secara tidak sengaja."
+            },
+            {
+                question: "Apa fungsi utama Rate Stretch Tool (R)?",
+                options: [
+                    "Mengubah resolusi video",
+                    "Mengubah kecepatan playback clip",
+                    "Mengubah format file",
+                    "Mengubah aspect ratio",
+                    "Mengubah frame rate project"
+                ],
+                correct: 1,
+                explanation: "Rate Stretch Tool (R) digunakan untuk mengubah kecepatan playback clip dengan cara drag ujung clip, memungkinkan slow motion atau fast motion."
+            },
+            {
+                question: "Perbedaan utama antara Rolling Edit Tool dan Ripple Edit Tool adalah?",
+                options: [
+                    "Rolling Edit mengubah durasi sequence, Ripple Edit tidak",
+                    "Rolling Edit tidak mengubah durasi sequence, Ripple Edit mengubah",
+                    "Keduanya sama fungsinya",
+                    "Rolling Edit untuk video, Ripple Edit untuk audio",
+                    "Rolling Edit lebih presisi dari Ripple Edit"
+                ],
+                correct: 1,
+                explanation: "Rolling Edit Tool tidak mengubah durasi total sequence karena menyesuaikan kedua clip di sekitar edit point, sedangkan Ripple Edit mengubah durasi sequence."
+            },
+            {
+                question: "Track Select Tool (A) berguna untuk?",
+                options: [
+                    "Membuat track baru",
+                    "Menghapus track",
+                    "Memilih semua clip dalam satu track sekaligus",
+                    "Mengubah nama track",
+                    "Mengatur volume track"
+                ],
+                correct: 2,
+                explanation: "Track Select Tool memungkinkan seleksi semua clip dalam satu track sekaligus, sangat berguna untuk operasi batch seperti moving atau deleting multiple clips."
+            },
+            {
+                question: "Zoom Tool (Z) dalam Adobe Premiere Pro berfungsi untuk?",
+                options: [
+                    "Memperbesar ukuran clip",
+                    "Memperbesar atau memperkecil tampilan timeline",
+                    "Mengubah zoom audio",
+                    "Membuat efek zoom pada video",
+                    "Mengatur scale clip"
+                ],
+                correct: 1,
+                explanation: "Zoom Tool (Z) digunakan untuk memperbesar atau memperkecil tampilan timeline dan program monitor untuk navigasi detail atau overview project."
+            },
+            {
+                question: "Type Tool (T) terintegrasi dengan panel apa dalam Adobe Premiere Pro?",
+                options: [
+                    "Audio Mixer",
+                    "Color Correction",
+                    "Essential Graphics",
+                    "Media Browser",
+                    "Effect Controls"
+                ],
+                correct: 2,
+                explanation: "Type Tool (T) terintegrasi dengan Essential Graphics panel untuk pembuatan title, lower thirds, dan graphics dengan kontrol typography yang professional."
+            },
+            {
+                question: "Dalam workflow multi-camera editing, tool mana yang paling efisien untuk fine adjustment?",
+                options: [
+                    "Razor Tool",
+                    "Slip Tool",
+                    "Slide Tool",
+                    "Selection Tool",
+                    "Hand Tool"
+                ],
+                correct: 1,
+                explanation: "Slip Tool paling efisien untuk fine adjustment pada sync point multi-camera karena memungkinkan micro-adjustment timing tanpa mengubah posisi clip."
+            },
+            {
+                question: "Apa keuntungan utama menggunakan Slide Tool dibandingkan memindahkan clip manual?",
+                options: [
+                    "Lebih cepat dalam eksekusi",
+                    "Otomatis menyesuaikan clip di sekitarnya",
+                    "Tidak mengubah kualitas video",
+                    "Dapat digunakan untuk semua jenis file",
+                    "Menghemat memory komputer"
+                ],
+                correct: 1,
+                explanation: "Slide Tool secara otomatis menyesuaikan clip di sekitarnya ketika memindahkan posisi clip, mempertahankan durasi total sequence tanpa gap atau overlap."
+            },
+            {
+                question: "Manakah yang BUKAN merupakan fungsi dari Razor Tool?",
+                options: [
+                    "Memotong clip menjadi bagian terpisah",
+                    "Menghapus bagian yang tidak diinginkan",
+                    "Membuat potongan presisi",
+                    "Mengatur volume audio clip",
+                    "Memisahkan audio dari video"
+                ],
+                correct: 3,
+                explanation: "Razor Tool tidak digunakan untuk mengatur volume audio. Tool ini khusus untuk memotong dan memisahkan clip. Volume diatur menggunakan tools lain atau panel audio."
+            },
+            {
+                question: "Dalam konteks color correction, tool mana yang paling tepat untuk membuat keyframe?",
+                options: [
+                    "Selection Tool",
+                    "Pen Tool",
+                    "Hand Tool",
+                    "Razor Tool",
+                    "Type Tool"
+                ],
+                correct: 1,
+                explanation: "Pen Tool adalah yang paling tepat untuk membuat keyframe pada parameter color correction, memungkinkan perubahan gradual dalam koreksi warna sepanjang timeline."
+            },
+            {
+                question: "Bagaimana cara mengaktifkan Slip Tool dengan cepat?",
+                options: [
+                    "Klik kanan pada clip",
+                    "Tekan tombol Y pada keyboard",
+                    "Gunakan menu Tools",
+                    "Double click pada clip",
+                    "Tekan Ctrl+S"
+                ],
+                correct: 1,
+                explanation: "Slip Tool dapat diaktifkan dengan cepat menggunakan shortcut keyboard Y, memungkinkan perpindahan tool yang efisien dalam workflow editing."
+            },
+            {
+                question: "Apa yang terjadi jika menggunakan Razor Tool pada clip yang memiliki linked audio dan video?",
+                options: [
+                    "Hanya video yang terpotong",
+                    "Hanya audio yang terpotong",
+                    "Keduanya terpotong secara bersamaan",
+                    "Clip tidak dapat dipotong",
+                    "Link antara audio dan video terputus"
+                ],
+                correct: 2,
+                explanation: "Ketika menggunakan Razor Tool pada clip yang memiliki linked audio dan video, keduanya akan terpotong secara bersamaan pada titik yang sama, menjaga sinkronisasi."
+            },
+            {
+                question: "Dalam editing yang efisien, urutan penggunaan tools yang tepat untuk memotong dan menyesuaikan clip adalah?",
+                options: [
+                    "Selection Tool → Razor Tool → Slip Tool",
+                    "Razor Tool → Selection Tool → Slide Tool",
+                    "Hand Tool → Pen Tool → Selection Tool",
+                    "Pen Tool → Razor Tool → Hand Tool",
+                    "Type Tool → Zoom Tool → Hand Tool"
+                ],
+                correct: 0,
+                explanation: "Workflow yang efisien dimulai dengan Selection Tool untuk memilih area, Razor Tool untuk memotong, kemudian Slip Tool untuk menyesuaikan konten dalam clip sesuai kebutuhan."
+            },
+            {
+                question: "Pen Tool paling efektif digunakan untuk mengatur opacity clip dalam situasi apa?",
+                options: [
+                    "Ketika ingin fade in/out yang smooth",
+                    "Ketika ingin mengubah opacity seluruh clip",
+                    "Ketika ingin menghapus clip",
+                    "Ketika ingin mengubah warna clip",
+                    "Ketika ingin duplicate clip"
+                ],
+                correct: 0,
+                explanation: "Pen Tool sangat efektif untuk membuat fade in/out yang smooth dengan mengatur keyframe opacity pada titik-titik tertentu untuk transisi yang halus."
+            },
+            {
+                question: "Mengapa Selection Tool menjadi tool yang paling sering digunakan dalam editing video profesional?",
+                options: [
+                    "Karena memiliki shortcut keyboard yang mudah diingat",
+                    "Karena dapat melakukan semua fungsi editing",
+                    "Karena merupakan tool dasar untuk navigasi dan manipulasi clip",
+                    "Karena hanya tool ini yang bisa memindahkan clip",
+                    "Karena tool ini gratis untuk digunakan"
+                ],
+                correct: 2,
+                explanation: "Selection Tool menjadi yang paling sering digunakan karena merupakan tool dasar yang memungkinkan editor melakukan navigasi umum dan manipulasi clip dengan mudah dalam workflow editing."
+            }
+        ];
+
+        // Initialize
+        document.getElementById('userForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const fullName = document.getElementById('fullName').value.trim();
+            const className = document.getElementById('className').value.trim();
+            
+            if (fullName && className) {
+                currentUser = { fullName, className };
+                document.getElementById('registrationForm').classList.add('hidden');
+                document.getElementById('learningContent').classList.remove('hidden');
+                showSection('materi');
+            } else {
+                alert('Harap isi nama lengkap dan pilih kelas!');
+            }
+        });
+
+        function showSection(section) {
+            // Hide all sections
+            document.getElementById('materiSection').classList.add('hidden');
+            document.getElementById('kuisSection').classList.add('hidden');
+            document.getElementById('resultsSection').classList.add('hidden');
+            
+            // Update button states
+            document.getElementById('materiBtn').className = 'px-6 py-3 bg-gray-200 text-gray-700 rounded-lg font-semibold hover:bg-gray-300 transition-all';
+            document.getElementById('kuisBtn').className = 'px-6 py-3 bg-gray-200 text-gray-700 rounded-lg font-semibold hover:bg-gray-300 transition-all';
+            
+            // Show selected section
+            if (section === 'materi') {
+                document.getElementById('materiSection').classList.remove('hidden');
+                document.getElementById('materiBtn').className = 'px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-700 transition-all';
+            } else if (section === 'kuis') {
+                document.getElementById('kuisSection').classList.remove('hidden');
+                document.getElementById('kuisBtn').className = 'px-6 py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-700 transition-all';
+                
+                if (quizCompleted) {
+                    // Show completed message
+                    document.getElementById('quizConfirmation').classList.add('hidden');
+                    document.getElementById('quizHeader').classList.add('hidden');
+                    document.getElementById('quizContent').classList.add('hidden');
+                    document.getElementById('quizCompletedMessage').classList.remove('hidden');
+                } else if (!quizStarted) {
+                    // Show confirmation
+                    document.getElementById('quizConfirmation').classList.remove('hidden');
+                    document.getElementById('quizHeader').classList.add('hidden');
+                    document.getElementById('quizContent').classList.add('hidden');
+                    document.getElementById('quizCompletedMessage').classList.add('hidden');
+                }
+            }
+        }
+
+        function confirmStartQuiz() {
+            if (quizCompleted) {
+                alert('Kuis sudah pernah dikerjakan dan tidak bisa diulang!');
+                return;
+            }
+            
+            quizStarted = true;
+            currentQuestionIndex = 0;
+            userAnswers = [];
+            
+            // Hide confirmation, show quiz
+            document.getElementById('quizConfirmation').classList.add('hidden');
+            document.getElementById('quizHeader').classList.remove('hidden');
+            document.getElementById('quizContent').classList.remove('hidden');
+            
+            document.getElementById('totalQuestions').textContent = questions.length;
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const question = questions[currentQuestionIndex];
+            const container = document.getElementById('questionContainer');
+            
+            container.innerHTML = `
+                <div class="fade-in">
+                    <div class="mb-4">
+                        <span class="bg-purple-100 text-purple-800 text-sm font-semibold px-3 py-1 rounded-full">
+                            Soal Pilihan Ganda ${currentQuestionIndex + 1}
+                        </span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-6">${question.question}</h3>
+                    <div class="space-y-3">
+                        ${question.options.map((option, index) => `
+                            <label class="flex items-center p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-purple-300 hover:bg-purple-50 transition-all">
+                                <input type="radio" name="answer" value="${index}" class="mr-4 text-purple-600">
+                                <div class="flex items-center">
+                                    <span class="bg-purple-100 text-purple-800 font-bold px-2 py-1 rounded mr-3 text-sm">${String.fromCharCode(65 + index)}</span>
+                                    <span class="text-gray-700">${option}</span>
+                                </div>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            
+            // Restore previous answer if exists
+            if (userAnswers[currentQuestionIndex] !== undefined) {
+                const radios = document.querySelectorAll('input[name="answer"]');
+                radios[userAnswers[currentQuestionIndex]].checked = true;
+            }
+            
+            // Update progress
+            document.getElementById('currentQuestion').textContent = currentQuestionIndex + 1;
+            const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            
+            // Update buttons
+            document.getElementById('prevBtn').disabled = currentQuestionIndex === 0;
+            document.getElementById('nextBtn').textContent = currentQuestionIndex === questions.length - 1 ? 'Selesai' : 'Selanjutnya →';
+        }
+
+        function nextQuestion() {
+            const selectedAnswer = document.querySelector('input[name="answer"]:checked');
+            if (!selectedAnswer) {
+                alert('Silakan pilih jawaban terlebih dahulu!');
+                return;
+            }
+            
+            userAnswers[currentQuestionIndex] = parseInt(selectedAnswer.value);
+            
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion();
+                
+                // Restore previous answer if exists
+                if (userAnswers[currentQuestionIndex] !== undefined) {
+                    const radios = document.querySelectorAll('input[name="answer"]');
+                    radios[userAnswers[currentQuestionIndex]].checked = true;
+                }
+            }
+        }
+
+        function showResults() {
+            let correctAnswers = 0;
+            
+            for (let i = 0; i < questions.length; i++) {
+                if (userAnswers[i] === questions[i].correct) {
+                    correctAnswers++;
+                }
+            }
+            
+            const score = Math.round((correctAnswers / questions.length) * 100);
+            
+            // Mark quiz as completed
+            quizCompleted = true;
+            
+            document.getElementById('kuisSection').classList.add('hidden');
+            document.getElementById('resultsSection').classList.remove('hidden');
+            
+            // Generate certificate
+            document.getElementById('finalResults').innerHTML = `
+                <div class="certificate-container bg-gradient-to-br from-blue-50 to-purple-50 border-4 border-purple-300 rounded-2xl p-8 text-center relative overflow-hidden">
+                    <!-- Decorative elements -->
+                    <div class="absolute top-4 left-4 text-4xl opacity-20">🏆</div>
+                    <div class="absolute top-4 right-4 text-4xl opacity-20">🎓</div>
+                    <div class="absolute bottom-4 left-4 text-4xl opacity-20">⭐</div>
+                    <div class="absolute bottom-4 right-4 text-4xl opacity-20">🎯</div>
+                    
+                    <!-- Certificate Header -->
+                    <div class="mb-6">
+                        <div class="text-6xl mb-4">🏅</div>
+                        <h2 class="text-3xl font-bold text-purple-800 mb-2">SERTIFIKAT APRESIASI</h2>
+                        <p class="text-lg text-purple-600">Adobe Premiere Pro Tools Mastery</p>
+                        <div class="w-32 h-1 bg-gradient-to-r from-purple-400 to-blue-400 mx-auto mt-4"></div>
+                    </div>
+                    
+                    <!-- Certificate Body -->
+                    <div class="mb-6 space-y-4">
+                        <p class="text-gray-700 text-lg">Diberikan kepada:</p>
+                        <div class="bg-white rounded-lg p-4 shadow-inner border-2 border-dashed border-purple-200">
+                            <p class="text-2xl font-bold text-purple-800">${currentUser.fullName}</p>
+                            <p class="text-lg text-gray-600">${currentUser.className}</p>
+                        </div>
+                        
+                        <p class="text-gray-700">Yang telah menyelesaikan kuis pengetahuan tools Adobe Premiere Pro dengan hasil:</p>
+                        
+                        <div class="bg-gradient-to-r from-purple-100 to-blue-100 rounded-xl p-6 border-2 border-purple-200">
+                            <div class="text-4xl font-bold text-purple-700 mb-2">${score}/100</div>
+                            <p class="text-purple-600 font-semibold">Jawaban Benar: ${correctAnswers} dari ${questions.length} soal</p>
+                            <div class="mt-3">
+                                ${score >= 90 ? '<span class="bg-yellow-400 text-yellow-900 px-3 py-1 rounded-full text-sm font-bold">🏆 EXCELLENT</span>' :
+                                  score >= 80 ? '<span class="bg-blue-400 text-blue-900 px-3 py-1 rounded-full text-sm font-bold">🥈 VERY GOOD</span>' :
+                                  score >= 70 ? '<span class="bg-green-400 text-green-900 px-3 py-1 rounded-full text-sm font-bold">🥉 GOOD</span>' :
+                                  score >= 60 ? '<span class="bg-orange-400 text-orange-900 px-3 py-1 rounded-full text-sm font-bold">📚 FAIR</span>' :
+                                  '<span class="bg-red-400 text-red-900 px-3 py-1 rounded-full text-sm font-bold">💪 KEEP LEARNING</span>'}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Certificate Footer -->
+                    <div class="border-t-2 border-purple-200 pt-6">
+                        <div class="flex justify-between items-center text-sm text-gray-600">
+                            <div>
+                                <p class="font-semibold">Tanggal:</p>
+                                <p>${new Date().toLocaleDateString('id-ID', { 
+                                    year: 'numeric', 
+                                    month: 'long', 
+                                    day: 'numeric' 
+                                })}</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-gradient-to-br from-purple-400 to-blue-400 rounded-full flex items-center justify-center text-white text-2xl font-bold mb-2">
+                                    AP
+                                </div>
+                                <p class="text-xs">Adobe Premiere Pro<br>Learning Center</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Achievement Message -->
+                    <div class="mt-6 p-4 bg-white rounded-lg border-l-4 border-purple-400">
+                        <p class="text-purple-800 font-semibold text-sm">
+                            ${score >= 90 ? '🌟 Luar biasa! Anda menguasai tools Adobe Premiere Pro dengan sempurna!' :
+                              score >= 80 ? '🎯 Sangat baik! Pemahaman Anda tentang tools editing sangat solid!' :
+                              score >= 70 ? '👍 Bagus! Terus tingkatkan kemampuan editing Anda!' :
+                              score >= 60 ? '📈 Cukup baik! Pelajari lebih dalam lagi untuk hasil yang lebih optimal!' :
+                              '💪 Tetap semangat belajar! Praktik lebih banyak untuk menguasai tools editing!'}
+                        </p>
+                    </div>
+                    
+                    <!-- Warning -->
+                    <div class="mt-4 bg-yellow-50 border border-yellow-200 rounded-lg p-3">
+                        <p class="text-yellow-800 text-sm font-semibold">
+                            ⚠️ Sertifikat ini menandakan penyelesaian kuis yang hanya dapat dikerjakan satu kali
+                        </p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function restartQuiz() {
+            alert('Kuis hanya bisa dikerjakan satu kali dan tidak dapat diulang!');
+            showSection('materi');
+        }
+
+        function downloadCertificate() {
+            try {
+                // Update button state
+                const downloadBtn = document.querySelector('button[onclick="downloadCertificate()"]');
+                downloadBtn.textContent = 'Membuat PDF...';
+                downloadBtn.disabled = true;
+
+                // Calculate score
+                let correctAnswers = 0;
+                for (let i = 0; i < questions.length; i++) {
+                    if (userAnswers[i] === questions[i].correct) {
+                        correctAnswers++;
+                    }
+                }
+                const score = Math.round((correctAnswers / questions.length) * 100);
+                
+                // Create PDF using jsPDF
+                const { jsPDF } = window.jspdf;
+                if (!jsPDF) {
+                    throw new Error('jsPDF tidak tersedia. Pastikan library jsPDF dimuat.');
+                }
+                const doc = new jsPDF({
+                    orientation: 'landscape',
+                    unit: 'mm',
+                    format: 'a4'
+                });
+
+                // Set font
+                doc.setFont('helvetica', 'normal');
+
+                // Background color (light blue)
+                doc.setFillColor(240, 248, 255);
+                doc.rect(0, 0, 297, 210, 'F');
+
+                // Border
+                doc.setDrawColor(102, 126, 234);
+                doc.setLineWidth(3);
+                doc.rect(10, 10, 277, 190);
+
+                // Inner border
+                doc.setDrawColor(118, 75, 162);
+                doc.setLineWidth(1);
+                doc.rect(15, 15, 267, 180);
+
+                // Header
+                doc.setFontSize(28);
+                doc.setTextColor(102, 126, 234);
+                doc.text('SERTIFIKAT APRESIASI', 148.5, 40, { align: 'center' });
+
+                doc.setFontSize(16);
+                doc.setTextColor(118, 75, 162);
+                doc.text('Adobe Premiere Pro Tools Mastery', 148.5, 50, { align: 'center' });
+
+                // Decorative line
+                doc.setDrawColor(102, 126, 234);
+                doc.setLineWidth(2);
+                doc.line(100, 55, 197, 55);
+
+                // Body text
+                doc.setFontSize(14);
+                doc.setTextColor(75, 85, 99);
+                doc.text('Diberikan kepada:', 148.5, 70, { align: 'center' });
+
+                // Name box
+                doc.setDrawColor(102, 126, 234);
+                doc.setLineWidth(1);
+                doc.rect(60, 75, 177, 20);
+                doc.setFillColor(255, 255, 255);
+                doc.rect(60, 75, 177, 20, 'F');
+
+                doc.setFontSize(20);
+                doc.setTextColor(102, 126, 234);
+                doc.text(currentUser.fullName, 148.5, 87, { align: 'center' });
+
+                doc.setFontSize(14);
+                doc.setTextColor(107, 114, 128);
+                doc.text(currentUser.className, 148.5, 95, { align: 'center' });
+
+                // Achievement text
+                doc.setFontSize(12);
+                doc.setTextColor(75, 85, 99);
+                doc.text('Yang telah menyelesaikan kuis pengetahuan tools Adobe Premiere Pro', 148.5, 110, { align: 'center' });
+                doc.text('dengan hasil:', 148.5, 118, { align: 'center' });
+
+                // Score box
+                doc.setFillColor(237, 233, 254);
+                doc.rect(110, 125, 77, 30, 'F');
+                doc.setDrawColor(139, 92, 246);
+                doc.setLineWidth(2);
+                doc.rect(110, 125, 77, 30);
+
+                doc.setFontSize(24);
+                doc.setTextColor(139, 92, 246);
+                doc.text(`${score}/100`, 148.5, 142, { align: 'center' });
+
+                doc.setFontSize(12);
+                doc.setTextColor(139, 92, 246);
+                doc.text(`Jawaban Benar: ${correctAnswers} dari ${questions.length} soal`, 148.5, 150, { align: 'center' });
+
+                // Achievement badge
+                let badgeText = '';
+                let badgeColor = [0, 0, 0];
+                if (score >= 90) {
+                    badgeText = 'EXCELLENT';
+                    badgeColor = [255, 193, 7];
+                } else if (score >= 80) {
+                    badgeText = 'VERY GOOD';
+                    badgeColor = [52, 144, 220];
+                } else if (score >= 70) {
+                    badgeText = 'GOOD';
+                    badgeColor = [40, 167, 69];
+                } else if (score >= 60) {
+                    badgeText = 'FAIR';
+                    badgeColor = [255, 133, 27];
+                } else {
+                    badgeText = 'KEEP LEARNING';
+                    badgeColor = [220, 53, 69];
+                }
+
+                doc.setFillColor(badgeColor[0], badgeColor[1], badgeColor[2]);
+                doc.roundedRect(120, 160, 57, 12, 6, 6, 'F');
+                doc.setFontSize(10);
+                doc.setTextColor(255, 255, 255);
+                doc.text(badgeText, 148.5, 168, { align: 'center' });
+
+                // Footer
+                doc.setFontSize(10);
+                doc.setTextColor(107, 114, 128);
+                const currentDate = new Date().toLocaleDateString('id-ID', { 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                });
+                doc.text(`Tanggal: ${currentDate}`, 30, 185);
+                doc.text('Adobe Premiere Pro Learning Center', 220, 185);
+
+                // Logo placeholder (circle with AP)
+                doc.setFillColor(139, 92, 246);
+                doc.circle(260, 180, 8, 'F');
+                doc.setFontSize(12);
+                doc.setTextColor(255, 255, 255);
+                doc.text('AP', 260, 183, { align: 'center' });
+
+                // Save the PDF
+                const cleanFileName = (str) => str.replace(/[^a-zA-Z0-9\s]/g, '').replace(/\s+/g, '_');
+                const fileName = `Sertifikat_${cleanFileName(currentUser.fullName)}_${cleanFileName(currentUser.className)}.pdf`;
+                doc.save(fileName);
+
+                // Reset button state
+                downloadBtn.textContent = '📄 Download Sertifikat PDF';
+                downloadBtn.disabled = false;
+            } catch (error) {
+                alert('Terjadi kesalahan saat membuat sertifikat: ' + error.message);
+                console.error(error);
+                // Reset button state on error
+                const downloadBtn = document.querySelector('button[onclick="downloadCertificate()"]');
+                downloadBtn.textContent = '📄 Download Sertifikat PDF';
+                downloadBtn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>
